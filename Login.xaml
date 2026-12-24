@@ -1,0 +1,350 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="LogIn" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:ss="clr-namespace:System.Security;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="UserName_In" Type="InArgument(x:String)" />
+    <x:Property Name="Password_In" Type="InArgument(ss:SecureString)" />
+    <x:Property Name="excepDir_In" Type="InArgument(x:String)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>578,1230.6666666666667</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>LogIn_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <scg:List x:TypeArguments="x:String" Capacity="50">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>UiPath.UIAutomationNext.Contracts</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>UiPath.Platform.SyncObjects</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.CV</x:String>
+      <x:String>System.Activities.Runtime.Collections</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+    </scg:List>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <scg:List x:TypeArguments="AssemblyReference" Capacity="80">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>Microsoft.Win32.Primitives</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>UiPath.Word.Activities.Design</AssemblyReference>
+      <AssemblyReference>NPOI</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.Watcher</AssemblyReference>
+      <AssemblyReference>System.IO.Packaging</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.AccessControl</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.DriveInfo</AssemblyReference>
+    </scg:List>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="LogIn" sap:VirtualizedContainerService.HintSize="620,423.37333333333333" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="loginPsPath" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:KillProcess AppliesTo="{x:Null}" ContinueOnError="{x:Null}" Process="{x:Null}" DisplayName="Kill Process" sap:VirtualizedContainerService.HintSize="416,57.333333333333336" sap2010:WorkflowViewState.IdRef="KillProcess_1" ProcessName="edge.exe">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:KillProcess>
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,176.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_11" Level="Info" Message="[&quot;killed edge&quot;]" />
+    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use Browser Edge: BI launch pad" sap:VirtualizedContainerService.HintSize="416,48" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" OpenMode="IfNotOpen" ScopeGuid="7b5809ef-27ad-482b-ac82-4124f5ea0779" Version="V2" WindowResize="Maximize">
+      <uix:NApplicationCard.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+          </ActivityAction.Argument>
+          <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="566.6666666666666,3067.3333333333335" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <TryCatch.Try>
+              <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="528,2828" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                <Sequence.Variables>
+                  <Variable x:TypeArguments="x:Boolean" Name="isLoggedIn" />
+                </Sequence.Variables>
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <ui:UiElementExists DisplayName="Element Exists 'DIV'" Exists="[isLoggedIn]" sap:VirtualizedContainerService.HintSize="494,139.33333333333334" sap2010:WorkflowViewState.IdRef="UiElementExists_1">
+                  <ui:UiElementExists.Target>
+                    <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="220cb473-50b7-4581-960f-157f6a5d0e28" InformativeScreenshot="d7c683398bf0ce513467269d27917e04" Selector="&lt;webctrl aria-role='tab' tag='A' aaname='Home' /&gt;" WaitForReady="COMPLETE">
+                      <ui:Target.TimeoutMS>
+                        <InArgument x:TypeArguments="x:Int32" />
+                      </ui:Target.TimeoutMS>
+                    </ui:Target>
+                  </ui:UiElementExists.Target>
+                </ui:UiElementExists>
+                <If Condition="[isLoggedIn]" sap:VirtualizedContainerService.HintSize="494,734" sap2010:WorkflowViewState.IdRef="If_2">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <If.Then>
+                    <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="416,458" sap2010:WorkflowViewState.IdRef="Sequence_7">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <uix:NClick ActivateBefore="True" ClickType="Single" DelayAfter="5" DisplayName="Click 'Log off'" sap:VirtualizedContainerService.HintSize="382,229.33333333333334" sap2010:WorkflowViewState.IdRef="NClick_4" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="7b5809ef-27ad-482b-ac82-4124f5ea0779" Version="V3">
+                        <uix:NClick.Target>
+                          <uix:TargetAnchorable BrowserURL="https://businessobject/BOE/portal/2005131823/InfoView/listing/main.do?service=%2Fcommon%2FappService.do&amp;appKind=InfoView" DesignTimeRectangle="1525, 162, 63, 21" DesignTimeScaleFactor="1.5" ElementType="Button" FullSelectorArgument="&lt;webctrl aaname='Log off' tag='BUTTON' /&gt;" FuzzySelectorArgument="&lt;webctrl aaname='Log off' tag='BUTTON' type='button' class='' check:innerText='Log off' /&gt;" Guid="86106106-48b9-43b3-b83d-a2d47671a967" InformativeScreenshot="cf77e6f99958875820a31f8804798426.png" ScopeSelectorArgument="&lt;html app='msedge.exe' title='BI launch pad' /&gt;" SearchSteps="Selector" Version="V4" Visibility="Interactive" />
+                        </uix:NClick.Target>
+                        <uix:NClick.VerifyOptions>
+                          <uix:VerifyExecutionOptions DisplayName="{x:Null}" Mode="Appears">
+                            <uix:VerifyExecutionOptions.Retry>
+                              <InArgument x:TypeArguments="x:Boolean" />
+                            </uix:VerifyExecutionOptions.Retry>
+                            <uix:VerifyExecutionOptions.Timeout>
+                              <InArgument x:TypeArguments="x:Double" />
+                            </uix:VerifyExecutionOptions.Timeout>
+                          </uix:VerifyExecutionOptions>
+                        </uix:NClick.VerifyOptions>
+                      </uix:NClick>
+                      <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="354,168.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="Info" Message="[&quot;clicked log off.&quot;]" />
+                    </Sequence>
+                  </If.Then>
+                  <If.Else>
+                    <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,104" sap2010:WorkflowViewState.IdRef="Sequence_8">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                    </Sequence>
+                  </If.Else>
+                </If>
+                <Sequence DisplayName="Login" sap:VirtualizedContainerService.HintSize="494,1204" sap2010:WorkflowViewState.IdRef="Sequence_6">
+                  <Sequence.Variables>
+                    <Variable x:TypeArguments="ui:Image" Name="Login_SS" />
+                  </Sequence.Variables>
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="388,178" sap2010:WorkflowViewState.IdRef="LogMessage_10" Level="Info" Message="[UserName_In]" />
+                  <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type Into 'User Name'" EmptyFieldMode="SingleLine" sap:VirtualizedContainerService.HintSize="388,289.3333333333333" sap2010:WorkflowViewState.IdRef="NTypeInto_3" InteractionMode="DebuggerApi" ScopeIdentifier="7b5809ef-27ad-482b-ac82-4124f5ea0779" Text="[UserName_In]" Version="V3">
+                    <uix:NTypeInto.Target>
+                      <uix:TargetAnchorable BrowserURL="https://businessobject/BOE/portal/2005131823/InfoView/logon.faces?bttoken=&amp;skipSso=true" DesignTimeRectangle="901, 555, 310, 24" DesignTimeScaleFactor="1.5" ElementType="InputBox" FullSelectorArgument="&lt;webctrl name='_id0:logon:USERNAME' tag='INPUT' /&gt;" FuzzySelectorArgument="&lt;webctrl name='_id0:logon:USERNAME' tag='INPUT' type='text' class='' aaname='User Name:' /&gt;" Guid="d5d9ff9e-d781-4f5b-801f-5775a162084e" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAToAAAAcCAYAAADxwHPDAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAFiUAABYlAUlSJPAAAAT5SURBVHhe7ZZtblpHFIZZTA3rcQz3rqhKjAH/6xoqRU5szMcCuoEobRJjDCygVaW0pdgh9ul8z5m5M9Sg/Giv3iM9MnO+7pmRzis31us1AQBAnYHQAQBqjxO6H378CQAAakVS6GAwGKwulhW69f0WAABqQVbofv28AQCAWgChAwDUnqzQ/fbHBqT4uUvfNRp0fJGIAQD+k2SF7vc/7xXfHzWocTJ054BfzuhILP3Rq1nof9OhxtEZveM+i6lpODr0upI3pOMgR3P8xsRlf+VL1d7T6xNTw+Z+96rp+nBcz+di5t+7roK+Y+XtGGrm3NsDAJ5NVug+rx8U70+lQHTowpw5Otaklx+5f0Yvm0JEmj16z3IVH3taGE9nznfRloLD+pucRnvo6ySXQtysT/6WOYIXlyxHYuujHqlZtS/RYxem/141SYb0QvThb5GKV94BALA3WaH7a/NFc9Ojpli4kytzdtzSqRG0D/wsl1Pi/J4P3ZaIdegt90f93xrhC3JirqTQteikLfpF31HfaHfoRInEdegXNac3Prd6h2eQfY99uVYzNru3Sb97R3YHAMBhZIXu7/utYU5dKQadEfMJZn218M2zeegXXHakePTpU8rfKOiS+02f9lCezbcStQHDQolWdyhrxd+ZjY2orXrpv3zmT2da6HyuJP09PadHz2Zg8wZ5lZlNbxtPzOljcZzVx+8OANibrNBtHraOm54UiYKumG9jxUYsJ8+VXBmhu4n8GyMSvFecq86Zvg72bZUvxMD5VS8vdLZG3yHuW82rzG4FvTcPzlKcpNil+3iR0meBmrla4/pWSPQAABxEVugetl89c73cnZH3DQuxhK0+zXjeM2IP2zF1pChYKnk83qLenMcMIy10KqZ+FzTc3lGvJYSjf+d7FGNXM+troeP91Jyq1vh4X+sT6FqTl3iLOCfIZ4TvomfU84Z5Gn0ffgcAwGFkhe7L10fGwi2dPuslbfUXLMdzrRZ6QLdx7G5ALSkSY3k2PaUgpXIVoSjqOsHYCNKdPOs+raIQvQu65nVu3ke6VeLje0ni+XWO7cHg3wvukM7J3T/sv/sNq28OADiUrNBtRZAzN0s6kmez1H2x1HGeZGQWfR74F9SXixv7VS+98D43xtRmvq9n06Kg88dUBGebY2tsv/AOwR05ZsZCiNvWCJ36zXOYP33/eAY9Y/7eZkZ2BwDAYWSF7vHxKWRhF/mJxmaRF3GOIR2fGPGZMN8uf8hiIEWipLE8j0slGIOFibPZdH61p65nNTaHzRl8g8O/V/lWNSf3PmF//f3WYBnkeJY0UEK3+10AAP9OVuienihipRevLKlUC7pK5GgmpVz0c1oGflMf+5fnSjh29ZMEPSdGVJbVPM1Uzdgop863tELHa1Qflpfpq2tLmsizmbec5HOCfEb4LnrG/L3te/s7AAAOYw+hswsslm+nyOSETmCEhS+3ynWioJc7FhFb5/zfSuic3/euzB4LsTmncvzcCZGK75ATfgeEDoBvRVbokrbyS74yLm8rOpeLKeMBJU1NhrKpXnhH3CuOK1p0zpNUTuQLzAudtdW5FrpqjZ/bpk+V+HpYG/cGpfjPNpujLH6P1LfNnEGc+xjJN4fBYM+x/YQOBoPB/ocGoYPBYLU3CB0MBqu9QehgMFjtDUIHg8Fqb1mhAwCAOlEROgAAqCsQOgBAzVnTPwxq6Jyk3JOZAAAAAElFTkSuQmCC" InformativeScreenshot="f9271f09e61594ab9b3fbd7ab1fe62e4.png" IsResponsive="True" ScopeSelectorArgument="&lt;html app='msedge.exe' title='BI launch pad' /&gt;" SearchSteps="Selector, FuzzySelector, Image" Version="V1" Visibility="Interactive">
+                        <uix:TargetAnchorable.Anchors>
+                          <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                            <uix:Target DesignTimeRectangle="810, 554, 86, 20" ElementType="Text" FullSelectorArgument="&lt;webctrl aaname='User Name:' tag='LABEL' /&gt;" FuzzySelectorArgument="&lt;webctrl aaname='User Name:' tag='LABEL' type='' class='' check:innerText='User Name:' /&gt;" Guid="2db5d2b5-79ef-40e5-954f-b00af659cb11" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAFoAAAAYCAYAAAB6OOplAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAFiUAABYlAUlSJPAAAAH0SURBVGhD7ZXZccUgDEVTrVugC/fBfzpwH3Thb8Im+Urgt9g8JsnwcWYSFi0HOfna991PPs8UPYgpehBT9CCm6EFM0YOYogchRDtr/LIYb508lHDWm2Xx69bY+zC5rqVdW6nLWCfXfxl/THRg3eT+FN0PrsuudX3/XnT5nSctYqx3fGfzq9jHuM5bE9bidG5RXtxf/cZ3JUdd5R7mUaLF9DMYu9QVcouzFFP0VddUxVdfGO3rh78mWjWXiRJKYY19GbsIaxTaQtwtD6MfHEXrJrc15iJpMACcO68ZE/LwI9aPKuNALOihr2jdrKAxdbieisKf8Uyb5iOpCdSNCVK9dL+Wc1ZzzlvEnvUsYp9z8U8HTEUC75TpaDSeJiI1c0d0AJtuitb1RR6JxtqONcwrpCPCyzm3/hnm89BMLLScE+tID9E4gUp0/rxV7KcT/Vw0xz2hn+izT6dA0tfv1oRp7ooOUD0W8tEj67jdRDcm+kWE6EcyMakLzVUJ+e4rEjuIDuCUoejqkTuIljHeR4oO5OJVwCKRims1Ll5cnWfielrrI5onmOXCnxQ6Q7Xw/YuiKXZVR1w/1vKd+rEr0RE6jOgpx2lKqCK5IQF9ep1EB6iOozGVN+YQ03hVNK5B/ABKfUv0pD9T9CCm6EFM0YOYooew+x9W955AwbmELAAAAABJRU5ErkJggg==" SearchSteps="FuzzySelector, Image" />
+                          </scg:List>
+                        </uix:TargetAnchorable.Anchors>
+                      </uix:TargetAnchorable>
+                    </uix:NTypeInto.Target>
+                    <uix:NTypeInto.VerifyOptions>
+                      <uix:VerifyExecutionTypeIntoOptions DisplayName="{x:Null}" ExpectedText="[UserName_In]" Mode="Appears" Retry="True">
+                        <uix:VerifyExecutionTypeIntoOptions.Timeout>
+                          <InArgument x:TypeArguments="x:Double" />
+                        </uix:VerifyExecutionTypeIntoOptions.Timeout>
+                      </uix:VerifyExecutionTypeIntoOptions>
+                    </uix:NTypeInto.VerifyOptions>
+                  </uix:NTypeInto>
+                  <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="None" DisplayName="Type Into 'Password'" EmptyFieldMode="SingleLine" sap:VirtualizedContainerService.HintSize="388,252" sap2010:WorkflowViewState.IdRef="NTypeInto_4" InteractionMode="DebuggerApi" ScopeIdentifier="7b5809ef-27ad-482b-ac82-4124f5ea0779" SecureText="[Password_In]" Version="V3">
+                    <uix:NTypeInto.Target>
+                      <uix:TargetAnchorable BrowserURL="https://businessobject/BOE/portal/2005131823/InfoView/logon.faces?bttoken=&amp;skipSso=true" DesignTimeRectangle="901, 594, 310, 24" DesignTimeScaleFactor="1.5" ElementType="InputBoxPassword" FullSelectorArgument="&lt;webctrl tag='INPUT' type='password' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='INPUT' type='password' class='' aaname='Password:' /&gt;" Guid="d673f39b-e830-4242-9b01-ca073129dd2f" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAToAAAAcCAYAAADxwHPDAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAFiUAABYlAUlSJPAAAADDSURBVHhe7dS5DQJBFERB8g+AGMiDcEBIHMMew+6ChQM/gVY9qaz2e9da2wCSOTog3vfo9ocjQJS/RydJKZVH18YOEKE8utN1AIjg6IB45dGdbwNAhPLoLvcRIEJ5dNc2AUQoj+4xzAARyqN7jh0gQnl0w9QBIpRHN/UXQITy6ObXAhChPLr+GQESlEe3LCtAhPLo1nUDiODogHjl0UlSSo5OUnyOTlJ8jk5SfI5OUnyOTlJ85dEBJPk5OoBUjg4I17Y3rDM4hYTSZ2UAAAAASUVORK5CYII=" InformativeScreenshot="7234d44801822ebdde3baf0e753eed68.png" ScopeSelectorArgument="&lt;html app='msedge.exe' title='BI launch pad' /&gt;" SearchSteps="Selector, FuzzySelector, Image" Version="V1" Visibility="Interactive">
+                        <uix:TargetAnchorable.Anchors>
+                          <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                            <uix:Target DesignTimeRectangle="822, 594, 74, 20" ElementType="Text" FullSelectorArgument="&lt;webctrl aaname='Password:' tag='LABEL' /&gt;" FuzzySelectorArgument="&lt;webctrl aaname='Password:' tag='LABEL' type='' class='' check:innerText='Password:' /&gt;" Guid="644f6a40-0975-4031-88e9-991ba944731b" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAE4AAAAYCAYAAABUfcv3AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAFiUAABYlAUlSJPAAAAH8SURBVFhH7VXbcQMhDEy1boEurg/+0wF9XBf3TUASsBJgx8RJZjx87CQn9NqVwB/XdcWN57GFW8QWbhFbuEVs4RaxhVvEFk4hxON2i7cjDM40QLgzepeCcqCCi/7UQe+LnwjnfDzBIRws4BGa7X3xQuHm9nfES4UrW3fEUBIbOH8O/DXqxoajO6NGxa42+/TRJZvOzz00W9+TykF583PTnqIaK/lrrHP8DcLNbtyCcPkvnBtyzRd8UvN0PhIn56SaVpArnt4JIehJ6lGOQhw3xNaQ7+6tHgyl1nuNcDLR6fpKHJ3Pxc/gxmY/Nn1sbtodSXSI4Rw8mOGQrL1uHPqscm14IJzYTOE6GYQU686wCXs1DGkUhUnkutyD2mjqcU5SDWgk3GDbGD8RrpISoJCVODYicaqYNADAVS/rX1FiJT/5ZsJSm4Sg/1HEOyTxuv6ZcGrjNJiwaWIoHEKameTVOdk3E8r2SoyIJp8Awt4h+T8b91A4+6agcCH6rpmW99P3uRXJ9E010rvG17T4cQ6XfvWw/rgfYx8JNx32LwmnrgDZJKYWGxSG6fZE+5ospLZN7ZJb1bM9DoVr+RoX6d3k457Rj/GccAmVACE3ZKZXyACGQhcgaYjvrpEIMr1eAEVyIlxGz6Uf/DeE23gGW7hFbOEWsYVbxBZuCVf8As9EbITHf+YOAAAAAElFTkSuQmCC" SearchSteps="FuzzySelector, Image" />
+                          </scg:List>
+                        </uix:TargetAnchorable.Anchors>
+                      </uix:TargetAnchorable>
+                    </uix:NTypeInto.Target>
+                  </uix:NTypeInto>
+                  <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="388,178" sap2010:WorkflowViewState.IdRef="LogMessage_6" Level="Info" Message="[&quot;typed username and password.&quot;]" />
+                  <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Log On'" sap:VirtualizedContainerService.HintSize="388,184" sap2010:WorkflowViewState.IdRef="NClick_2" InteractionMode="DebuggerApi" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="7b5809ef-27ad-482b-ac82-4124f5ea0779" Version="V3">
+                    <uix:NClick.Target>
+                      <uix:TargetAnchorable BrowserURL="https://businessobject/BOE/portal/2005131823/InfoView/logon.faces?bttoken=&amp;skipSso=true" DesignTimeRectangle="1089, 735, 90, 25" DesignTimeScaleFactor="1.5" ElementType="Button" FullSelectorArgument="&lt;webctrl tag='INPUT' type='submit' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='INPUT' type='submit' class='logonButtonNoHover logon_button_no_hover' aaname='Log On' check:text='Log On' /&gt;" Guid="2ed34284-3ae7-4b85-a473-96708c84a039" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAF4AAAAdCAYAAAAjHtusAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAFiUAABYlAUlSJPAAAAGkSURBVGhD7ZkBroMgDEC9DYnnMfFYHsfjeBQ+LdSBFKLzW9T1JTVhEJDXwpass0oTVHwjVvHDMGgIRN/36FvFCwZI7zqvXMULBUmvilf+H5Ku4oVR8Y1Q8Y2QEz+PuMg4h3YLlsmaaMMQZlpCpyzxO2Abn463iV8mw6w/2xE2byYrrf83xIdKZ6u71nch9xK/vQq4SszGGGzX5p1HGDu6+uZJ+/0pgETQKSm+ywnWeV1gG58OcfFBaNyfCWOqk79CYhY7GTdPJTN+DmP9tOH6SdYJn9WyexCSDoFtfDpkxZfkfKoPW5CIbeUxCUvZIS15t3RNgl37BDcRz282TUhhjJB4fyrK19VRniEeK+1b8d9dNSr+dMXD0rDB41+uMS8Vv+eOL4zZIZ7G5Il1ZH0/Jd7BCMwqFeegKwHwkqrzBry4zbiwZvql+VLxXKybJBEUzK8IEujDJWHOE1ZkO7+L/BS8TfxVoMz4FDyDZ4mHU7MpbbyOdpX7vXie+OiFMR4oHYj3gG18Okh6/N+gxjUBJOJVukwAq3iVLhfAKl6RRcU3wdo/wY8So8UBrPcAAAAASUVORK5CYII=" InformativeScreenshot="d23138435173d5c7b5d392e1e245c9f3.png" ScopeSelectorArgument="&lt;html app='msedge.exe' title='BI launch pad' /&gt;" SearchSteps="Selector, FuzzySelector, Image" Version="V1" Visibility="Interactive" />
+                    </uix:NClick.Target>
+                  </uix:NClick>
+                </Sequence>
+                <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="494,57.333333333333336" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;User Logged in&quot;]">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </ui:LogMessage>
+                <uix:NCheckState DisplayName="Check App State 'Log off'" EnableIfExists="False" sap:VirtualizedContainerService.HintSize="494,630.6666666666666" sap2010:WorkflowViewState.IdRef="NCheckState_1" ScopeIdentifier="7b5809ef-27ad-482b-ac82-4124f5ea0779" Timeout="10" Version="V3">
+                  <uix:NCheckState.IfExists>
+                    <Sequence DisplayName="Target appears" sap:VirtualizedContainerService.HintSize="450,106.66666666666667" sap2010:WorkflowViewState.IdRef="Sequence_10">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                    </Sequence>
+                  </uix:NCheckState.IfExists>
+                  <uix:NCheckState.IfNotExists>
+                    <Sequence DisplayName="Target does not appear" sap:VirtualizedContainerService.HintSize="450,385.3333333333333" sap2010:WorkflowViewState.IdRef="Sequence_11">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="388,178" sap2010:WorkflowViewState.IdRef="LogMessage_9" Level="Warn" Message="[&quot;failed to login &quot;]" />
+                      <Throw Exception="[new Exception(&quot;Failed to login.&quot;)]" sap:VirtualizedContainerService.HintSize="388,116.66666666666667" sap2010:WorkflowViewState.IdRef="Throw_1" />
+                    </Sequence>
+                  </uix:NCheckState.IfNotExists>
+                  <uix:NCheckState.Target>
+                    <uix:TargetAnchorable BrowserURL="https://businessobject/BOE/portal/2005131823/InfoView/listing/main.do?service=%2Fcommon%2FappService.do&amp;appKind=InfoView" DesignTimeRectangle="1525, 162, 63, 21" DesignTimeScaleFactor="1.5" ElementType="Button" FullSelectorArgument="&lt;webctrl aaname='Log off' tag='BUTTON' /&gt;" FuzzySelectorArgument="&lt;webctrl aaname='Log off' tag='BUTTON' type='button' class='' check:innerText='Log off' /&gt;" Guid="8ab2fe15-2f11-4c85-8e60-3b44073c5957" InformativeScreenshot="24ad120179ed7223ca8807c96c924802.png" ScopeSelectorArgument="&lt;html app='msedge.exe' title='BI launch pad' /&gt;" SearchSteps="Selector" Version="V4" Visibility="Interactive" />
+                  </uix:NCheckState.Target>
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </uix:NCheckState>
+              </Sequence>
+            </TryCatch.Try>
+            <TryCatch.Catches>
+              <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="532.6666666666666,23.333333333333332" sap2010:WorkflowViewState.IdRef="Catch`1_1">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <ActivityAction x:TypeArguments="s:Exception">
+                  <ActivityAction.Argument>
+                    <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+                  </ActivityAction.Argument>
+                  <Sequence sap:VirtualizedContainerService.HintSize="416,568" sap2010:WorkflowViewState.IdRef="Sequence_9">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <uix:NTakeScreenshot DisplayName="Take Screenshot" FileName="[system.IO.Path.Combine(excepDir_In,&quot;LoginError.png&quot;)]" FileNameMode="DateTime" sap:VirtualizedContainerService.HintSize="382,276.6666666666667" sap2010:WorkflowViewState.IdRef="NTakeScreenshot_1" Version="V3">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                    </uix:NTakeScreenshot>
+                    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="354,178" sap2010:WorkflowViewState.IdRef="LogMessage_7" Level="Error" Message="[&quot;Login Failed&quot;+exception.Source+exception.Message]">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                    </ui:LogMessage>
+                    <Rethrow sap:VirtualizedContainerService.HintSize="354,50.666666666666664" sap2010:WorkflowViewState.IdRef="Rethrow_1" />
+                  </Sequence>
+                </ActivityAction>
+              </Catch>
+            </TryCatch.Catches>
+          </TryCatch>
+        </ActivityAction>
+      </uix:NApplicationCard.Body>
+      <uix:NApplicationCard.TargetApp>
+        <uix:TargetApp Area="0, 0, 0, 0" BrowserType="Edge" IconBase64="iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAFiUAABYlAUlSJPAAAAHESURBVDhPjZK9axRBGMYHG4ugWMfKv8B0YmGf1jRaSDRgodjoQbSyMkELQdIYQcRSsREMFiqIbSBgYZWg+HXk2CS3l9uPudnbj5/vzO4m63HGDPx43533eZ7dnV112LUyMUFNtXW41TSO4gRAS9DC2FWLWV0tN6SOBvzXfBAqL6AoCnIHVS37pnDcE1jUi08elx+u8+zdFl87hkycWZa72hT+MyAX4Tcxzi61Uec3ON36xdMPfRIJ8ZeXDwywc2WSDJNmcsecz99Tpu70UBd9Tsz5fwWMwx1ibFJiMxRSBhLWjQqm7uao2RR1SbuQ0aB6zwUEOiHQQ0LB9rb6EjJ5E45eBXUFbjwf7JksVuPMdvUiw65ga933Y8PCG5i8Bcevw5E5ZJbszW2t7ErtBAO6gcHVfoX0jz/m8ipwah6OXaOcV9i+siu1tavxBFub3H5VcPYeLuSkvI7VeL24nPf0fkDHj+h0Sza7Mfb69Zph+lHBuftwZgEWV5B5zKYvc6eL9gPa26Fu74T8Ft5/0Tx4m8ihGWaWMi48gZfy+e2hOc12TaQru1I/vaAlJD+8wD1iOBiWP4ys1P5MocHOGlhtq3Qr9QdJ36nDW6DRVAAAAABJRU5ErkJggg==" InformativeScreenshot="6e6c67586ece0ac69d59036ea8df9385.jpg" Selector="&lt;html app='msedge.exe' title='BI launch pad' /&gt;" Title="BI launch pad" Url="https://businessobject/BOE/portal/2005131823/InfoView/logon.faces?bttoken=MDAwRGYxY1g6PUpBVGpOTzlLPU1AUVldXmJQVlRcPTAEQ&amp;skipSso=true" />
+      </uix:NApplicationCard.TargetApp>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </uix:NApplicationCard>
+  </Sequence>
+</Activity>
