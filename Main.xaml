@@ -126,6 +126,7 @@
       <Variable x:TypeArguments="scg:Dictionary(x:String, x:Object)" Name="configDic" />
       <Variable x:TypeArguments="ss:SecureString" Name="password" />
       <Variable x:TypeArguments="x:String" Name="username" />
+      <Variable x:TypeArguments="x:String" Default="\\172.30.53.227\UiPath Studio WorkPlace\BO_Pointing\Config\Config.xlsx" Name="configFilePath" />
       <Variable x:TypeArguments="sd:DataTable" Name="scheduledReportsDT" />
     </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>
@@ -160,7 +161,7 @@
             </sap:WorkflowViewStateService.ViewState>
             <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="ReadConfigFile - Invoke Workflow File (ReadConfigFile.xaml)" sap:VirtualizedContainerService.HintSize="416,177.33333333333334" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_4" UnSafe="False" WorkflowFileName="ReadConfigFile.xaml">
               <ui:InvokeWorkflowFile.Arguments>
-                <InArgument x:TypeArguments="x:String" x:Key="in_ConfigFile">\\172.30.53.227\UiPath Studio WorkPlace\BO_Pointing\Config\Config.xlsx</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_ConfigFile">[configFilePath]</InArgument>
                 <InArgument x:TypeArguments="s:String[]" x:Key="in_ConfigSheets">[{"Settings","Reports"}]</InArgument>
                 <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="out_Config">[configDic]</OutArgument>
               </ui:InvokeWorkflowFile.Arguments>
@@ -171,7 +172,7 @@
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
             </ui:InvokeWorkflowFile>
-            <ui:ReadRange Range="{x:Null}" AddHeaders="True" DataTable="[scheduledReportsDT]" DisplayName="Read Range Workbook" sap:VirtualizedContainerService.HintSize="416,110.66666666666667" sap2010:WorkflowViewState.IdRef="ReadRange_1" SheetName="Reports" WorkbookPath="\\172.30.53.227\UiPath Studio WorkPlace\BO_Pointing\Config\Config.xlsx">
+            <ui:ReadRange Range="{x:Null}" AddHeaders="True" DataTable="[scheduledReportsDT]" DisplayName="Read Range Workbook" sap:VirtualizedContainerService.HintSize="416,110.66666666666667" sap2010:WorkflowViewState.IdRef="ReadRange_1" SheetName="Reports" WorkbookPath="[configFilePath]">
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -278,7 +279,7 @@
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
           </ui:CommentOut>
-          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="520.6666666666666,176.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Retrieed BO and Mailbox credentials for &quot;+username]">
+          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="520.6666666666666,176.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Retrieved BO credentials from asset &quot;+configDic(&quot;boCreds&quot;).ToString]">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -291,6 +292,7 @@
               <InArgument x:TypeArguments="x:String" x:Key="qName_In">[configDic("queue").ToString]</InArgument>
               <InArgument x:TypeArguments="x:String" x:Key="LastProcessedDayAsset_In">[configDic("lastProcessedDayAsset").ToString]</InArgument>
               <InArgument x:TypeArguments="sd:DataTable" x:Key="boReportsDT_In">[scheduledReportsDT]</InArgument>
+              <InArgument x:TypeArguments="x:Int32" x:Key="in_OrphanAfterMinutes">[If(configDic.ContainsKey("OrphanAfterMinutes") AndAlso configDic("OrphanAfterMinutes") IsNot Nothing AndAlso Not String.IsNullOrWhiteSpace(configDic("OrphanAfterMinutes").ToString), CInt(configDic("OrphanAfterMinutes").ToString), 180)]</InArgument>
             </ui:InvokeWorkflowFile.Arguments>
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -356,7 +358,7 @@
                   <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
-              <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="382,176.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_6" Level="Info" Message="[&quot;Failed in initialization &quot;+environment.NewLine+exception.Source+&quot;   &quot;+exception.Message]">
+              <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="382,176.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_6" Level="Error" Message="[&quot;[Main] Initialization failed | &quot;+exception.GetType.FullName+&quot;: &quot;+exception.Message+&quot; | Source: &quot;+exception.Source]">
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -364,7 +366,8 @@
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
               </ui:LogMessage>
-              <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="382,176.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_7" Level="Info" Message="[&quot;added a dummy queue item to trigger on different session.&quot;]" />
+              <TryCatch DisplayName="Try send init error mail">
+                <TryCatch.Try>
               <ui:SendMail Bcc="{x:Null}" ContinueOnError="{x:Null}" Email="{x:Null}" MailMessage="{x:Null}" Name="{x:Null}" Password="{x:Null}" ReplyTo="{x:Null}" ResourceAttachmentList="{x:Null}" ResourceAttachments="{x:Null}" Result="{x:Null}" SecurePassword="{x:Null}" TimeoutMS="{x:Null}" UseOAuth="{x:Null}" AttachmentInputMode="FilePaths" Body="[&quot;Failed in initialization &quot;+environment.NewLine+exception.Source+&quot;   &quot;+exception.Message]" Cc="fatma.elboshy@vodafone.com.eg;hana.nassef@vodafone.com;mohamed.salman1@vodafone.com.eg" ConnectionMode="LegacyConfiguration" DisplayName="Send SMTP Mail Message" EnableSSL="True" From="RPA.Robot@vodafone.com" sap:VirtualizedContainerService.HintSize="382,335.3333333333333" sap2010:WorkflowViewState.IdRef="SendMail_1" IgnoreCRL="False" IsBodyHtml="False" Port="25" SecureConnection="Auto" Server="10.230.30.32" Subject="BO Pointing Error" To="[configDic(&quot;errorMailRecipients&quot;).ToString]" UseISConnection="False">
                 <ui:SendMail.AttachmentsBackup>
                   <usau:BackupSlot x:TypeArguments="umame:AttachmentInputMode" StoredValue="FilePaths">
@@ -390,6 +393,18 @@
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
               </ui:SendMail>
+                </TryCatch.Try>
+                <TryCatch.Catches>
+                  <Catch x:TypeArguments="s:Exception">
+                    <ActivityAction x:TypeArguments="s:Exception">
+                      <ActivityAction.Argument>
+                        <DelegateInArgument x:TypeArguments="s:Exception" Name="mailException" />
+                      </ActivityAction.Argument>
+                      <ui:LogMessage DisplayName="Log mail not sent" Level="Warn" Message="[&quot;[Main] Init error mail not sent | &quot;+mailException.GetType.FullName+&quot;: &quot;+mailException.Message+&quot; | Source: &quot;+mailException.Source]" />
+                    </ActivityAction>
+                  </Catch>
+                </TryCatch.Catches>
+              </TryCatch>
               <Rethrow sap:VirtualizedContainerService.HintSize="382,48" sap2010:WorkflowViewState.IdRef="Rethrow_1" />
             </Sequence>
           </ActivityAction>
@@ -406,6 +421,8 @@
           <x:Boolean x:Key="IsPinned">False</x:Boolean>
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
+      <TryCatch DisplayName="Try Catch Process">
+        <TryCatch.Try>
       <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="ProcessBOPhases - Invoke Workflow File (ProcessBOPhases.xaml)" sap:VirtualizedContainerService.HintSize="416,168" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="ProcessBOPhases.xaml">
         <ui:InvokeWorkflowFile.Arguments>
           <InArgument x:TypeArguments="x:String" x:Key="queue_In">[configDic("queue").ToString]</InArgument>
@@ -417,6 +434,7 @@
           <InArgument x:TypeArguments="x:String" x:Key="errorRecipeints_In">[configDic("errorMailRecipients").ToString]</InArgument>
           <InArgument x:TypeArguments="x:String" x:Key="sftpCreds_In">[configDic("sftpCreds").ToString]</InArgument>
           <InArgument x:TypeArguments="x:String" x:Key="remoteServer_In">[configDic("RemoteServerIP").ToString]</InArgument>
+          <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[configDic]</InArgument>
         </ui:InvokeWorkflowFile.Arguments>
         <sap:WorkflowViewStateService.ViewState>
           <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -425,6 +443,55 @@
           </scg:Dictionary>
         </sap:WorkflowViewStateService.ViewState>
       </ui:InvokeWorkflowFile>
+        </TryCatch.Try>
+        <TryCatch.Catches>
+          <Catch x:TypeArguments="s:Exception">
+            <ActivityAction x:TypeArguments="s:Exception">
+              <ActivityAction.Argument>
+                <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+              </ActivityAction.Argument>
+              <Sequence DisplayName="Process failed: log, close Edge, mail, rethrow">
+                <ui:LogMessage DisplayName="Log process failed" Level="Error" Message="[&quot;[Main] ProcessBOPhases stopped | &quot;+exception.GetType.FullName+&quot;: &quot;+exception.Message+&quot; | Source: &quot;+exception.Source]" />
+                <ui:KillProcess AppliesTo="{x:Null}" Process="{x:Null}" ContinueOnError="True" DisplayName="Kill Process msedge" ProcessName="msedge" />
+                <TryCatch DisplayName="Try send process error mail">
+                  <TryCatch.Try>
+                    <ui:SendMail Bcc="{x:Null}" ContinueOnError="{x:Null}" Email="{x:Null}" MailMessage="{x:Null}" Name="{x:Null}" Password="{x:Null}" ReplyTo="{x:Null}" ResourceAttachmentList="{x:Null}" ResourceAttachments="{x:Null}" Result="{x:Null}" SecurePassword="{x:Null}" TimeoutMS="{x:Null}" UseOAuth="{x:Null}" AttachmentInputMode="FilePaths" Body="[&quot;BO Pointing job stopped:&quot;+environment.NewLine+exception.GetType.FullName+&quot;: &quot;+exception.Message+environment.NewLine+&quot;Source: &quot;+exception.Source]" Cc="fatma.elboshy@vodafone.com.eg;hana.nassef@vodafone.com;mohamed.salman1@vodafone.com.eg" ConnectionMode="LegacyConfiguration" DisplayName="Send SMTP Mail Message" EnableSSL="True" From="RPA.Robot@vodafone.com" IgnoreCRL="False" IsBodyHtml="False" Port="25" SecureConnection="Auto" Server="10.230.30.32" Subject="BO Pointing Error" To="[configDic(&quot;errorMailRecipients&quot;).ToString]" UseISConnection="False">
+                      <ui:SendMail.AttachmentsBackup>
+                        <usau:BackupSlot x:TypeArguments="umame:AttachmentInputMode" StoredValue="FilePaths">
+                          <usau:BackupSlot.BackupValues>
+                            <scg:Dictionary x:TypeArguments="umame:AttachmentInputMode, scg:List(x:Object)" />
+                          </usau:BackupSlot.BackupValues>
+                        </usau:BackupSlot>
+                      </ui:SendMail.AttachmentsBackup>
+                      <ui:SendMail.ConnectionDetailsBackupSlot>
+                        <usau:BackupSlot x:TypeArguments="umae:ConnectionDetails" StoredValue="LegacyConfiguration">
+                          <usau:BackupSlot.BackupValues>
+                            <scg:Dictionary x:TypeArguments="umae:ConnectionDetails, scg:List(x:Object)" />
+                          </usau:BackupSlot.BackupValues>
+                        </usau:BackupSlot>
+                      </ui:SendMail.ConnectionDetailsBackupSlot>
+                      <ui:SendMail.Files>
+                        <scg:List x:TypeArguments="InArgument(x:String)" Capacity="0" />
+                      </ui:SendMail.Files>
+                    </ui:SendMail>
+                  </TryCatch.Try>
+                  <TryCatch.Catches>
+                    <Catch x:TypeArguments="s:Exception">
+                      <ActivityAction x:TypeArguments="s:Exception">
+                        <ActivityAction.Argument>
+                          <DelegateInArgument x:TypeArguments="s:Exception" Name="mailException" />
+                        </ActivityAction.Argument>
+                        <ui:LogMessage DisplayName="Log mail not sent" Level="Warn" Message="[&quot;[Main] Process error mail not sent | &quot;+mailException.GetType.FullName+&quot;: &quot;+mailException.Message+&quot; | Source: &quot;+mailException.Source]" />
+                      </ActivityAction>
+                    </Catch>
+                  </TryCatch.Catches>
+                </TryCatch>
+                <Rethrow DisplayName="Rethrow" />
+              </Sequence>
+            </ActivityAction>
+          </Catch>
+        </TryCatch.Catches>
+      </TryCatch>
     </Sequence>
   </Sequence>
 </Activity>

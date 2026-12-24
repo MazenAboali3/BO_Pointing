@@ -7,7 +7,11 @@
     <x:Property Name="ExcepDir_In" Type="InArgument(x:String)" />
     <x:Property Name="ExcelPathDir_Out" Type="OutArgument(x:String)" />
     <x:Property Name="CreatedBy_In" Type="InArgument(x:String)" />
-    <x:Property Name="maxBoFailure_In" Type="InArgument(x:Int32)" />
+    <x:Property Name="InstanceAfter_In" Type="InArgument(s:DateTime)" />
+    <x:Property Name="CountFailedSince_In" Type="InArgument(s:DateTime)" />
+    <x:Property Name="FailedCount_Out" Type="OutArgument(x:Int32)" />
+    <x:Property Name="LatestInstance_Out" Type="OutArgument(s:DateTime)" />
+    <x:Property Name="LatestStatus_Out" Type="OutArgument(x:String)" />
   </x:Members>
   <this:Report_Scheduling.CreatedBy_In>
     <InArgument x:TypeArguments="x:String" />
@@ -756,18 +760,11 @@
                           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                         </scg:Dictionary>
                       </sap:WorkflowViewStateService.ViewState>
-                      <ui:RetryScope DisplayName="Retry Scope" sap:VirtualizedContainerService.HintSize="870.6666666666666,4832" sap2010:WorkflowViewState.IdRef="RetryScope_3" NumberOfRetries="10" RetryInterval="00:01:00">
-                        <ui:RetryScope.ActivityBody>
-                          <ActivityAction>
-                            <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="828.6666666666666,4621.333333333333" sap2010:WorkflowViewState.IdRef="TryCatch_3">
-                              <TryCatch.Try>
-                                <Sequence DisplayName="Action" sap:VirtualizedContainerService.HintSize="790,4382.666666666667" sap2010:WorkflowViewState.IdRef="Sequence_32">
-                                  <sap:WorkflowViewStateService.ViewState>
-                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
-                                    </scg:Dictionary>
-                                  </sap:WorkflowViewStateService.ViewState>
+                      <Sequence DisplayName="Evaluate History" sap2010:Annotation.AnnotationText="One History check (the caller polls). Only rows Created By the robot with Instance Time &gt;= InstanceAfter_In count as the new run. Result: Success (downloaded) | Pending (not visible yet / Running / Pending) | Failed (Failed or Expired). FailedCount_Out = Failed/Expired runs since CountFailedSince_In.">
+                        <Sequence.Variables>
+                          <Variable x:TypeArguments="scg:List(sd:DataRow)" Name="newInstances" />
+                          <Variable x:TypeArguments="scg:Dictionary(x:Int32, sd:DataRow)" Name="successDic" />
+                        </Sequence.Variables>
                                   <uix:NExtractData AppendResults="False" ContinueOnError="True" DataTable="[History_DT]" DelayBefore="3" DisplayName="Extract Table Data" ExtractDataSettings="&lt;Table xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xmlns:xsd='http://www.w3.org/2001/XMLSchema' Type='Table' AddCvHeader='true' IsScrollEnabled='false'&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column-0' ReferenceIdx='0' Name='Column-0' IsDeleted='true'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column-0 Src' ReferenceIdx='1' Name='Column-0 Src' IsDeleted='true'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column-0 Alt Text' ReferenceIdx='2' Name='Column-0 Alt Text' IsDeleted='true'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Instance Time, sorted descending' ReferenceIdx='3' Name='Instance Time'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Title, sorted descending' ReferenceIdx='4' Name='Title'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Status, sorted descending' ReferenceIdx='5' Name='Status'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Status, sorted descending Url' ReferenceIdx='6' Name='Status, sorted descending Url' IsDeleted='true'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Created By, filtered, sorted descending' ReferenceIdx='7' Name='Created By'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Type, sorted descending' ReferenceIdx='8' Name='Type'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Parameters' ReferenceIdx='9' Name='Parameters'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column-7' ReferenceIdx='10' Name='Column-7' IsDeleted='true'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column-7 Url' ReferenceIdx='11' Name='Column-7 Url' IsDeleted='true'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&lt;/Table&gt;" ExtractMetadata="&lt;extract-table get_columns_name='1' get_empty_columns='1' columns_name_source='Longest'&gt;&lt;column name='Column-0' attr='fulltext' name2='Column-0 Src' attr2='src' name3='Column-0 Alt Text' attr3='alt' /&gt;&lt;column name='Instance Time, sorted descending' attr='fulltext' /&gt;&lt;column name='Title, sorted descending' attr='fulltext' /&gt;&lt;column name='Status, sorted descending' attr='fulltext' name2='Status, sorted descending Url' attr2='href' /&gt;&lt;column name='Created By, filtered, sorted descending' attr='fulltext' /&gt;&lt;column name='Type, sorted descending' attr='fulltext' /&gt;&lt;column name='Parameters' attr='fulltext' /&gt;&lt;column name='Column-7' attr='fulltext' name2='Column-7 Url' attr2='href' /&gt;&lt;/extract-table&gt;" sap:VirtualizedContainerService.HintSize="756,192" sap2010:WorkflowViewState.IdRef="NExtractData_1" LimitExtractionTo="None" MaximumResults="0" ScopeIdentifier="92dc08df-82e7-4377-81b2-ac4b8c23171d" Version="V3">
                                     <uix:NExtractData.Target>
                                       <uix:TargetAnchorable BrowserURL="https://businessobject/BOE/portal/2005131823/InfoView/listing/main.do?service=%2Fcommon%2FappService.do&amp;appKind=InfoView" DesignTimeRectangle="76, 408, 1785, 28" DesignTimeScaleFactor="1.25" FullSelectorArgument="&lt;webctrl src='../../AnalyticalReporting/jsp/Shared_History/history.faces?cafWebSesInit=true&amp;amp;bttoken=*' tag='IFRAME' /&gt;&lt;webctrl aria-role='listbox' tag='TABLE' class='listTable' parentclass='listMain' /&gt;" Guid="bef6102e-1a3d-4712-9f32-e12c8f91dce7" InformativeScreenshot="769fae85cafd2f013044238269ad53d2.png" ScopeSelectorArgument="&lt;html app='msedge.exe' title='BI launch pad' /&gt;" SearchSteps="Selector" Version="V4" Visibility="Interactive" />
@@ -779,6 +776,11 @@
                                       </scg:Dictionary>
                                     </sap:WorkflowViewStateService.ViewState>
                                   </uix:NExtractData>
+                        <If Condition="[History_DT Is Nothing]" DisplayName="If History not read">
+                          <If.Then>
+                            <Throw DisplayName="Throw History not read" Exception="[New Exception(&quot;History table of report &quot; + Report_In + &quot; could not be read.&quot;)]" />
+                          </If.Then>
+                        </If>
                                   <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="756,179.33333333333334" sap2010:WorkflowViewState.IdRef="LogMessage_18" Level="Info" Message="[History_DT.RowCount.ToString +&quot; scheduled report(s) extracted.&quot;]">
                                     <sap:WorkflowViewStateService.ViewState>
                                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -787,224 +789,88 @@
                                       </scg:Dictionary>
                                     </sap:WorkflowViewStateService.ViewState>
                                   </ui:LogMessage>
-                                  <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="756,57.333333333333336" sap2010:WorkflowViewState.IdRef="CommentOut_7">
-                                    <ui:CommentOut.Body>
-                                      <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="468,287.3333333333333" sap2010:WorkflowViewState.IdRef="Sequence_60">
-                                        <sap:WorkflowViewStateService.ViewState>
-                                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                          </scg:Dictionary>
-                                        </sap:WorkflowViewStateService.ViewState>
-                                        <ui:AppendWriteCsvFile PathResource="{x:Null}" AddHeaders="True" CsvAction="Write" DataTable="[History_DT]" Delimitator="Comma" DelimitatorForViewModel="Comma" DisplayName="Write CSV" FilePath="history.csv" sap:VirtualizedContainerService.HintSize="434,227.33333333333334" sap2010:WorkflowViewState.IdRef="AppendWriteCsvFile_1" ShouldQuote="True">
-                                          <sap:WorkflowViewStateService.ViewState>
-                                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
-                                            </scg:Dictionary>
-                                          </sap:WorkflowViewStateService.ViewState>
-                                        </ui:AppendWriteCsvFile>
-                                      </Sequence>
-                                    </ui:CommentOut.Body>
-                                    <sap:WorkflowViewStateService.ViewState>
-                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                        <x:Boolean x:Key="IsExpanded">False</x:Boolean>
-                                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
-                                      </scg:Dictionary>
-                                    </sap:WorkflowViewStateService.ViewState>
-                                  </ui:CommentOut>
-                                  <Assign sap:VirtualizedContainerService.HintSize="756,117.33333333333333" sap2010:WorkflowViewState.IdRef="Assign_14">
-                                    <Assign.To>
-                                      <OutArgument x:TypeArguments="x:String">[ReportStatus_Out]</OutArgument>
-                                    </Assign.To>
-                                    <Assign.Value>
-                                      <InArgument x:TypeArguments="x:String">Failed</InArgument>
-                                    </Assign.Value>
-                                    <sap:WorkflowViewStateService.ViewState>
-                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
-                                      </scg:Dictionary>
-                                    </sap:WorkflowViewStateService.ViewState>
-                                  </Assign>
-                                  <Sequence sap:VirtualizedContainerService.HintSize="756,3776.6666666666665" sap2010:WorkflowViewState.IdRef="Sequence_44">
-                                    <Sequence.Variables>
-                                      <Variable x:TypeArguments="sd:DataTable" Name="todayInstancesDT" />
-                                    </Sequence.Variables>
-                                    <sap:WorkflowViewStateService.ViewState>
-                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
-                                      </scg:Dictionary>
-                                    </sap:WorkflowViewStateService.ViewState>
-                                    <Assign sap:VirtualizedContainerService.HintSize="722,117.33333333333333" sap2010:WorkflowViewState.IdRef="Assign_16">
+                        <ui:MultipleAssign DisplayName="Multiple Assign History result">
+                          <ui:MultipleAssign.AssignOperations>
+                            <scg:List x:TypeArguments="ui:AssignOperation" Capacity="8">
+                              <ui:AssignOperation>
+                                <ui:AssignOperation.To>
+                                  <OutArgument x:TypeArguments="x:String">[ReportStatus_Out]</OutArgument>
+                                </ui:AssignOperation.To>
+                                <ui:AssignOperation.Value>
+                                  <InArgument x:TypeArguments="x:String">Pending</InArgument>
+                                </ui:AssignOperation.Value>
+                              </ui:AssignOperation>
+                              <ui:AssignOperation>
+                                <ui:AssignOperation.To>
+                                  <OutArgument x:TypeArguments="x:String">[LatestStatus_Out]</OutArgument>
+                                </ui:AssignOperation.To>
+                                <ui:AssignOperation.Value>
+                                  <InArgument x:TypeArguments="x:String">new instance not visible yet</InArgument>
+                                </ui:AssignOperation.Value>
+                              </ui:AssignOperation>
+                              <ui:AssignOperation>
+                                <ui:AssignOperation.To>
+                                  <OutArgument x:TypeArguments="s:DateTime">[LatestInstance_Out]</OutArgument>
+                                </ui:AssignOperation.To>
+                                <ui:AssignOperation.Value>
+                                  <InArgument x:TypeArguments="s:DateTime">[DateTime.MinValue]</InArgument>
+                                </ui:AssignOperation.Value>
+                              </ui:AssignOperation>
+                              <ui:AssignOperation>
+                                <ui:AssignOperation.To>
+                                  <OutArgument x:TypeArguments="scg:List(sd:DataRow)">[newInstances]</OutArgument>
+                                </ui:AssignOperation.To>
+                                <ui:AssignOperation.Value>
+                                  <InArgument x:TypeArguments="scg:List(sd:DataRow)">[History_DT.AsEnumerable().Where(Function(r) r("Created By").ToString.Trim.ToLower = CreatedBy_In.Trim.ToLower AndAlso IsDate(r("Instance Time").ToString) AndAlso DateTime.Parse(r("Instance Time").ToString) &gt;= InstanceAfter_In).OrderByDescending(Function(r) DateTime.Parse(r("Instance Time").ToString)).ToList]</InArgument>
+                                </ui:AssignOperation.Value>
+                              </ui:AssignOperation>
+                              <ui:AssignOperation>
+                                <ui:AssignOperation.To>
+                                  <OutArgument x:TypeArguments="x:Int32">[FailedCount_Out]</OutArgument>
+                                </ui:AssignOperation.To>
+                                <ui:AssignOperation.Value>
+                                  <InArgument x:TypeArguments="x:Int32">[History_DT.AsEnumerable().Count(Function(r) r("Created By").ToString.Trim.ToLower = CreatedBy_In.Trim.ToLower AndAlso IsDate(r("Instance Time").ToString) AndAlso DateTime.Parse(r("Instance Time").ToString) &gt;= CountFailedSince_In AndAlso {"failed", "expired"}.Contains(r("Status").ToString.Trim.ToLower))]</InArgument>
+                                </ui:AssignOperation.Value>
+                              </ui:AssignOperation>
+                            </scg:List>
+                          </ui:MultipleAssign.AssignOperations>
+                        </ui:MultipleAssign>
+                        <If Condition="[newInstances.Count &gt; 0]" DisplayName="If a new instance is visible">
+                          <If.Then>
+                            <Sequence DisplayName="Latest new instance">
+                              <ui:MultipleAssign DisplayName="Multiple Assign latest instance">
+                                <ui:MultipleAssign.AssignOperations>
+                                  <scg:List x:TypeArguments="ui:AssignOperation" Capacity="2">
+                                    <ui:AssignOperation>
+                                      <ui:AssignOperation.To>
+                                        <OutArgument x:TypeArguments="s:DateTime">[LatestInstance_Out]</OutArgument>
+                                      </ui:AssignOperation.To>
+                                      <ui:AssignOperation.Value>
+                                        <InArgument x:TypeArguments="s:DateTime">[DateTime.Parse(newInstances(0)("Instance Time").ToString)]</InArgument>
+                                      </ui:AssignOperation.Value>
+                                    </ui:AssignOperation>
+                                    <ui:AssignOperation>
+                                      <ui:AssignOperation.To>
+                                        <OutArgument x:TypeArguments="x:String">[LatestStatus_Out]</OutArgument>
+                                      </ui:AssignOperation.To>
+                                      <ui:AssignOperation.Value>
+                                        <InArgument x:TypeArguments="x:String">[newInstances(0)("Status").ToString.Trim]</InArgument>
+                                      </ui:AssignOperation.Value>
+                                    </ui:AssignOperation>
+                                  </scg:List>
+                                </ui:MultipleAssign.AssignOperations>
+                              </ui:MultipleAssign>
+                              <If Condition="[LatestStatus_Out.ToLower = &quot;success&quot;]" DisplayName="If Success">
+                                <If.Then>
+                                  <Sequence DisplayName="Download the new instance">
+                                    <Assign DisplayName="Assign successDic">
                                       <Assign.To>
-                                        <OutArgument x:TypeArguments="sd:DataTable">[todayInstancesDT]</OutArgument>
+                                        <OutArgument x:TypeArguments="scg:Dictionary(x:Int32, sd:DataRow)">[successDic]</OutArgument>
                                       </Assign.To>
                                       <Assign.Value>
-                                        <InArgument x:TypeArguments="sd:DataTable">[History_DT.Clone]</InArgument>
+                                        <InArgument x:TypeArguments="scg:Dictionary(x:Int32, sd:DataRow)">[New Dictionary(Of Integer, DataRow) From {{History_DT.Rows.IndexOf(newInstances(0)), newInstances(0)}}]</InArgument>
                                       </Assign.Value>
                                     </Assign>
-                                    <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="722,357.3333333333333" sap2010:WorkflowViewState.IdRef="TryCatch_4">
-                                      <sap:WorkflowViewStateService.ViewState>
-                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
-                                        </scg:Dictionary>
-                                      </sap:WorkflowViewStateService.ViewState>
-                                      <TryCatch.Try>
-                                        <Assign sap:VirtualizedContainerService.HintSize="434,86" sap2010:WorkflowViewState.IdRef="Assign_25">
-                                          <Assign.To>
-                                            <OutArgument x:TypeArguments="sd:DataTable">[todayInstancesDT]</OutArgument>
-                                          </Assign.To>
-                                          <Assign.Value>
-                                            <InArgument x:TypeArguments="sd:DataTable" xml:space="preserve">[History_DT.AsEnumerable().
-    Where(Function(row) DateTime.Parse(row("Instance Time").ToString).Date = Today And
-	row("Created By").ToString.ToLower.Trim=CreatedBy_In.ToLower.Trim).
-    CopyToDataTable()]</InArgument>
-                                          </Assign.Value>
-                                        </Assign>
-                                      </TryCatch.Try>
-                                      <TryCatch.Catches>
-                                        <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="438.6666666666667,23.333333333333332" sap2010:WorkflowViewState.IdRef="Catch`1_4">
-                                          <sap:WorkflowViewStateService.ViewState>
-                                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
-                                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
-                                            </scg:Dictionary>
-                                          </sap:WorkflowViewStateService.ViewState>
-                                          <ActivityAction x:TypeArguments="s:Exception">
-                                            <ActivityAction.Argument>
-                                              <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
-                                            </ActivityAction.Argument>
-                                            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="334,144.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_44" Level="Warn" Message="[exception.Source+&quot; : &quot;+exception.Message]" />
-                                          </ActivityAction>
-                                        </Catch>
-                                      </TryCatch.Catches>
-                                    </TryCatch>
-                                    <If Condition="[todayInstancesDT.RowCount =0]" sap:VirtualizedContainerService.HintSize="722,3219.3333333333335" sap2010:WorkflowViewState.IdRef="If_4">
-                                      <sap:WorkflowViewStateService.ViewState>
-                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
-                                        </scg:Dictionary>
-                                      </sap:WorkflowViewStateService.ViewState>
-                                      <If.Then>
-                                        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="416,344.6666666666667" sap2010:WorkflowViewState.IdRef="Sequence_45">
-                                          <sap:WorkflowViewStateService.ViewState>
-                                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
-                                            </scg:Dictionary>
-                                          </sap:WorkflowViewStateService.ViewState>
-                                          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="382,179.33333333333334" sap2010:WorkflowViewState.IdRef="LogMessage_24" Level="Info" Message="[&quot;No &quot;+Report_In+&quot; reports scheduled today, triggered before scheduled time?{action failed + postpone&quot;]" />
-                                          <Assign sap:VirtualizedContainerService.HintSize="382,57.333333333333336" sap2010:WorkflowViewState.IdRef="Assign_17">
-                                            <Assign.To>
-                                              <OutArgument x:TypeArguments="x:String">[ReportStatus_Out]</OutArgument>
-                                            </Assign.To>
-                                            <Assign.Value>
-                                              <InArgument x:TypeArguments="x:String">Failed</InArgument>
-                                            </Assign.Value>
-                                            <sap:WorkflowViewStateService.ViewState>
-                                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
-                                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
-                                              </scg:Dictionary>
-                                            </sap:WorkflowViewStateService.ViewState>
-                                          </Assign>
-                                          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="382,48" sap2010:WorkflowViewState.IdRef="LogMessage_25" Level="Info" Message="[&quot;update status to failed&quot;]">
-                                            <sap:WorkflowViewStateService.ViewState>
-                                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
-                                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
-                                              </scg:Dictionary>
-                                            </sap:WorkflowViewStateService.ViewState>
-                                          </ui:LogMessage>
-                                        </Sequence>
-                                      </If.Then>
-                                      <If.Else>
-                                        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="688,2712" sap2010:WorkflowViewState.IdRef="Sequence_46">
-                                          <Sequence.Variables>
-                                            <Variable x:TypeArguments="sd:DataTable" Name="failedDT" />
-                                          </Sequence.Variables>
-                                          <sap:WorkflowViewStateService.ViewState>
-                                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                            </scg:Dictionary>
-                                          </sap:WorkflowViewStateService.ViewState>
-                                          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="654,57.333333333333336" sap2010:WorkflowViewState.IdRef="LogMessage_23" Level="Info" Message="[todayInstancesDT.RowCount.ToString+ &quot;report(s) scheduled today&quot;]">
-                                            <sap:WorkflowViewStateService.ViewState>
-                                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
-                                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
-                                              </scg:Dictionary>
-                                            </sap:WorkflowViewStateService.ViewState>
-                                          </ui:LogMessage>
-                                          <Sequence DisplayName="Success Scenario" sap:VirtualizedContainerService.HintSize="654,2594.6666666666665" sap2010:WorkflowViewState.IdRef="Sequence_50">
-                                            <Sequence.Variables>
-                                              <Variable x:TypeArguments="sd:DataTable" Name="successDT" />
-                                              <Variable x:TypeArguments="x:String" Name="match" />
-                                              <Variable x:TypeArguments="scg:Dictionary(x:Int32, sd:DataRow)" Name="successDic" />
-                                            </Sequence.Variables>
-                                            <sap:WorkflowViewStateService.ViewState>
-                                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
-                                              </scg:Dictionary>
-                                            </sap:WorkflowViewStateService.ViewState>
-                                            <Assign sap:VirtualizedContainerService.HintSize="620,116.66666666666667" sap2010:WorkflowViewState.IdRef="Assign_27">
-                                              <Assign.To>
-                                                <OutArgument x:TypeArguments="scg:Dictionary(x:Int32, sd:DataRow)">[successDic]</OutArgument>
-                                              </Assign.To>
-                                              <Assign.Value>
-                                                <InArgument x:TypeArguments="scg:Dictionary(x:Int32, sd:DataRow)">[New Dictionary(Of Integer, datarow)]</InArgument>
-                                              </Assign.Value>
-                                            </Assign>
-                                            <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="620,353.3333333333333" sap2010:WorkflowViewState.IdRef="TryCatch_5">
-                                              <TryCatch.Try>
-                                                <Assign sap:VirtualizedContainerService.HintSize="434,85.33333333333333" sap2010:WorkflowViewState.IdRef="Assign_19">
-                                                  <Assign.To>
-                                                    <OutArgument x:TypeArguments="scg:Dictionary(x:Int32, sd:DataRow)">[successDic]</OutArgument>
-                                                  </Assign.To>
-                                                  <Assign.Value>
-                                                    <InArgument x:TypeArguments="scg:Dictionary(x:Int32, sd:DataRow)" xml:space="preserve">[History_DT.AsEnumerable().
-    Select(Function(row, index) New With {row, index}).
-    Where(Function(x) DateTime.Parse(x.row("Instance Time").ToString).Date = Today AndAlso
-        x.row("Created By").ToString = CreatedBy_In AndAlso
-        x.row("Status").ToString = "Success").ToDictionary(Function(x) x.index, Function(x) x.row)]</InArgument>
-                                                  </Assign.Value>
-                                                  <sap:WorkflowViewStateService.ViewState>
-                                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
-                                                    </scg:Dictionary>
-                                                  </sap:WorkflowViewStateService.ViewState>
-                                                </Assign>
-                                              </TryCatch.Try>
-                                              <TryCatch.Catches>
-                                                <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="438.6666666666667,22.666666666666668" sap2010:WorkflowViewState.IdRef="Catch`1_5">
-                                                  <sap:WorkflowViewStateService.ViewState>
-                                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                                      <x:Boolean x:Key="IsExpanded">False</x:Boolean>
-                                                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
-                                                    </scg:Dictionary>
-                                                  </sap:WorkflowViewStateService.ViewState>
-                                                  <ActivityAction x:TypeArguments="s:Exception">
-                                                    <ActivityAction.Argument>
-                                                      <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
-                                                    </ActivityAction.Argument>
-                                                    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="334,143.33333333333334" sap2010:WorkflowViewState.IdRef="LogMessage_45" Level="Info" Message="[exception.Source+&quot; : &quot;+exception.Message]" />
-                                                  </ActivityAction>
-                                                </Catch>
-                                              </TryCatch.Catches>
-                                            </TryCatch>
-                                            <If Condition="[successDic.Count&gt;0]" DisplayName="If Success" sap:VirtualizedContainerService.HintSize="620,1994" sap2010:WorkflowViewState.IdRef="If_7">
-                                              <sap:WorkflowViewStateService.ViewState>
-                                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
-                                                </scg:Dictionary>
-                                              </sap:WorkflowViewStateService.ViewState>
-                                              <If.Then>
                                                 <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="416,25.333333333333332" sap2010:WorkflowViewState.IdRef="Sequence_53">
                                                   <Sequence.Variables>
                                                     <Variable x:TypeArguments="si:FileInfo" Name="Downloaded_File" />
@@ -1188,273 +1054,28 @@
                                                     </sap:WorkflowViewStateService.ViewState>
                                                   </ui:LogMessage>
                                                 </Sequence>
-                                              </If.Then>
-                                              <If.Else>
-                                                <Sequence DisplayName="Else Failed" sap:VirtualizedContainerService.HintSize="586,1797.3333333333333" sap2010:WorkflowViewState.IdRef="Sequence_56">
-                                                  <sap:WorkflowViewStateService.ViewState>
-                                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
-                                                    </scg:Dictionary>
-                                                  </sap:WorkflowViewStateService.ViewState>
-                                                  <Sequence DisplayName="Failed/Expired Scenario" sap:VirtualizedContainerService.HintSize="552,1737.3333333333333" sap2010:WorkflowViewState.IdRef="Sequence_49">
-                                                    <Sequence.Variables>
-                                                      <Variable x:TypeArguments="scg:Dictionary(x:Int32, sd:DataRow)" Name="failedDic" />
-                                                    </Sequence.Variables>
-                                                    <sap:WorkflowViewStateService.ViewState>
-                                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
-                                                      </scg:Dictionary>
-                                                    </sap:WorkflowViewStateService.ViewState>
-                                                    <Assign sap:VirtualizedContainerService.HintSize="518,117.33333333333333" sap2010:WorkflowViewState.IdRef="Assign_23">
-                                                      <Assign.To>
-                                                        <OutArgument x:TypeArguments="scg:Dictionary(x:Int32, sd:DataRow)">[failedDic]</OutArgument>
-                                                      </Assign.To>
-                                                      <Assign.Value>
-                                                        <InArgument x:TypeArguments="scg:Dictionary(x:Int32, sd:DataRow)" xml:space="preserve">[History_DT.AsEnumerable().
-    Select(Function(row, index) New With {row, index}).
-    Where(Function(x) DateTime.Parse(x.row("Instance Time").ToString).Date = Today AndAlso
-        x.row("Created By").ToString = CreatedBy_In AndAlso
-        (x.row("Status").ToString = "Failed" or x.row("Status").ToString = "Expired" )).ToDictionary(Function(x) x.index, Function(x) x.row)]</InArgument>
-                                                      </Assign.Value>
-                                                      <sap:WorkflowViewStateService.ViewState>
-                                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
-                                                        </scg:Dictionary>
-                                                      </sap:WorkflowViewStateService.ViewState>
-                                                    </Assign>
-                                                    <If Condition="[failedDic.Count&gt;= maxBoFailure_In]" DisplayName="If reached max bo failure count" sap:VirtualizedContainerService.HintSize="518,426.6666666666667" sap2010:WorkflowViewState.IdRef="If_5">
-                                                      <sap:WorkflowViewStateService.ViewState>
-                                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
-                                                        </scg:Dictionary>
-                                                      </sap:WorkflowViewStateService.ViewState>
-                                                      <If.Then>
-                                                        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="416,165.33333333333334" sap2010:WorkflowViewState.IdRef="Sequence_47">
-                                                          <sap:WorkflowViewStateService.ViewState>
-                                                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                                            </scg:Dictionary>
-                                                          </sap:WorkflowViewStateService.ViewState>
-                                                          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="382,57.333333333333336" sap2010:WorkflowViewState.IdRef="LogMessage_26" Level="Warn" Message="[Report_In+&quot; failed from BO at least 3 times today.&quot;]">
-                                                            <sap:WorkflowViewStateService.ViewState>
-                                                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                                                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
-                                                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
-                                                              </scg:Dictionary>
-                                                            </sap:WorkflowViewStateService.ViewState>
-                                                          </ui:LogMessage>
-                                                          <Throw Exception="[New BusinessRuleException(&quot;BO issue, Report &quot;+Report_In+&quot; failed/expired at least 3 times today.&quot;)]" sap:VirtualizedContainerService.HintSize="382,48" sap2010:WorkflowViewState.IdRef="Throw_5">
-                                                            <sap:WorkflowViewStateService.ViewState>
-                                                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                                                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
-                                                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
-                                                              </scg:Dictionary>
-                                                            </sap:WorkflowViewStateService.ViewState>
-                                                          </Throw>
-                                                        </Sequence>
-                                                      </If.Then>
-                                                      <If.Else>
-                                                        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,90" sap2010:WorkflowViewState.IdRef="Sequence_48">
-                                                          <sap:WorkflowViewStateService.ViewState>
-                                                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                                            </scg:Dictionary>
-                                                          </sap:WorkflowViewStateService.ViewState>
-                                                        </Sequence>
-                                                      </If.Else>
-                                                    </If>
-                                                    <If Condition="[failedDic.Count&gt;= 1]" DisplayName="If failed retry " sap:VirtualizedContainerService.HintSize="518,1110.6666666666667" sap2010:WorkflowViewState.IdRef="If_8">
-                                                      <sap:WorkflowViewStateService.ViewState>
-                                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
-                                                        </scg:Dictionary>
-                                                      </sap:WorkflowViewStateService.ViewState>
-                                                      <If.Then>
-                                                        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="484,858.6666666666666" sap2010:WorkflowViewState.IdRef="Sequence_57">
-                                                          <sap:WorkflowViewStateService.ViewState>
-                                                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                                            </scg:Dictionary>
-                                                          </sap:WorkflowViewStateService.ViewState>
-                                                          <Sequence DisplayName="Bo Status Failed" sap:VirtualizedContainerService.HintSize="450,798.6666666666666" sap2010:WorkflowViewState.IdRef="Sequence_59">
-                                                            <sap:WorkflowViewStateService.ViewState>
-                                                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
-                                                              </scg:Dictionary>
-                                                            </sap:WorkflowViewStateService.ViewState>
-                                                            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,57.333333333333336" sap2010:WorkflowViewState.IdRef="LogMessage_31" Level="Warn" Message="[Report_In+&quot; failed from BO &quot;+failedDic.Count.ToString +&quot; times, attempt to rerun.&quot;]">
-                                                              <sap:WorkflowViewStateService.ViewState>
-                                                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                                                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
-                                                                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
-                                                                </scg:Dictionary>
-                                                              </sap:WorkflowViewStateService.ViewState>
-                                                            </ui:LogMessage>
-                                                            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Running'" sap:VirtualizedContainerService.HintSize="416,190.66666666666666" sap2010:WorkflowViewState.IdRef="NClick_32" KeyModifiers="None" MouseButton="Right" ScopeIdentifier="92dc08df-82e7-4377-81b2-ac4b8c23171d" Version="V3">
-                                                              <uix:NClick.Target>
-                                                                <uix:TargetAnchorable BrowserURL="https://businessobject/BOE/portal/2005131823/AnalyticalReporting/jsp/Shared_History/history.faces?cafWebSesInit=true&amp;bttoken=MDAwRD5UUkRQRkwyST5kMl5bYFdhajU6V0pPRUlnPzAEQ&amp;appKind=InfoView&amp;service=%2FInfoView%2Fcommon%2FappService.do&amp;loc=en&amp;pvl=en_US&amp;ctx=standalone&amp;actId=5223&amp;objIds=56071341&amp;containerId=54225585&amp;pref=maxOpageU%3D50%3BmaxOpageUt%3D200%3BmaxOpageC%3D10%3Btz%3DAsia%2FRiyadh%3BmUnit%3Dinch%3BshowFilters%3Dtrue%3BsmtpFrom%3Dtrue%3BpromptForUnsavedData%3Dtrue%3B" DesignTimeRectangle="703, 409, 289, 22" DesignTimeScaleFactor="1.25" FullSelectorArgument="[&quot;&lt;webctrl src='../../AnalyticalReporting/jsp/Shared_History/history.faces?cafWe*' tag='IFRAME' /&gt;&lt;webctrl aria-role='listbox' tag='TABLE' /&gt;&lt;webctrl tableCol='4' tableRow='&quot;+(2+failedDic.Keys(0)).ToString+&quot;' tag='DIV' css-selector='body&amp;gt;form&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;table&amp;gt;tbody&amp;gt;tr&amp;gt;td&amp;gt;div' visibleinnertext='Failed' /&gt;&quot;]" FuzzySelectorArgument="&lt;webctrl src='../../AnalyticalReporting/jsp/Shared_History/history.faces?cafWe*' tag='IFRAME' /&gt;&lt;webctrl aria-role='listbox' tag='TABLE' /&gt;&lt;webctrl class='' aaname='' tag='DIV' type='' visibleinnertext='Running' check:text='Running' /&gt;" Guid="236bedf4-87b7-412f-998c-1ea295fc611a" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAASUAAAAaCAYAAADxPEq7AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAEnQAABJ0Ad5mH3gAAAGxSURBVHhe7dtPboJAFIBxb8ORvEHv4CmMmyY9gEk3bNy4x5171y71Fq/zF2aQNogpfUO/X0IUoQMbv7ySdiXG++fJvgDAn4kdIkoAVCBKAFQhSgBUIUoAVCFKAFQhSgBUIUoAVBkdpePuQ1Zv+VbV93D0l50P5np72d7CPoDFei5Km0auYV9ujVRzhgnAvzA9Skb2mZtmDnJ0R7xrvW+Pu3N3l2ziWp/9eSIXWbt9/+qPJ2u5AIZJKb4/+yi6c3v35a7bruO37loANHs9SiY0zpgopXHIzo8x6n4+W/shSum93GW76SY2H6T0PmLwwi4A1aZHqf+cZ+Sk1EljMRCOdL2hSSl5vtRdxwcqDxBRAkryXJTshBK3NFCWhigNHCNKQFmmTUouGD9EJCBKAJ41LUqGC0EaAA1RGgwQUQJKMjlKlvusDVHvyx+mqXmj9F08iRJQipeiFGPSTkwxRHYzAZp/UrL8w+54H1XdPK4NQK3RUSqXDV4eMQB6LS9KZsJK/8rcTVHZhAZAs0VOSvE5kv/1jX+DAUqyyCgBKBdRAqAKUQKgClECoApRAqCK75DIFyQgB3Szhuv5AAAAAElFTkSuQmCC" InformativeScreenshot="f84dd0c417ff526e80873882d6c3822d.png" ScopeSelectorArgument="&lt;html app='msedge.exe' title='BI launch pad' /&gt;" SearchSteps="Selector" Version="V1" Visibility="Interactive" />
-                                                              </uix:NClick.Target>
-                                                            </uix:NClick>
-                                                            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,57.333333333333336" sap2010:WorkflowViewState.IdRef="LogMessage_34" Level="Info" Message="[&quot;right clicked failed/expired report.&quot;]">
-                                                              <sap:WorkflowViewStateService.ViewState>
-                                                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                                                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
-                                                                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
-                                                                </scg:Dictionary>
-                                                              </sap:WorkflowViewStateService.ViewState>
-                                                            </ui:LogMessage>
-                                                            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Run Now'" sap:VirtualizedContainerService.HintSize="416,190.66666666666666" sap2010:WorkflowViewState.IdRef="NClick_33" InteractionMode="DebuggerApi" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="92dc08df-82e7-4377-81b2-ac4b8c23171d" Version="V3">
-                                                              <uix:NClick.Target>
-                                                                <uix:TargetAnchorable BrowserURL="https://businessobject/BOE/portal/2005131823/AnalyticalReporting/jsp/Shared_History/history.faces?cafWebSesInit=true&amp;bttoken=MDAwRD5UUkRQRkwyST5kMl5bYFdhajU6V0pPRUlnPzAEQ&amp;appKind=InfoView&amp;service=%2FInfoView%2Fcommon%2FappService.do&amp;loc=en&amp;pvl=en_US&amp;ctx=standalone&amp;actId=5223&amp;objIds=56071341&amp;containerId=54225585&amp;pref=maxOpageU%3D50%3BmaxOpageUt%3D200%3BmaxOpageC%3D10%3Btz%3DAsia%2FRiyadh%3BmUnit%3Dinch%3BshowFilters%3Dtrue%3BsmtpFrom%3Dtrue%3BpromptForUnsavedData%3Dtrue%3B" DesignTimeRectangle="784, 476, 145, 26" DesignTimeScaleFactor="1.25" ElementType="Text" FullSelectorArgument="&lt;webctrl src='../../AnalyticalReporting/jsp/Shared_History/history.faces?cafWe*' tag='IFRAME' /&gt;&lt;webctrl aaname='Run Now' aria-role='menuitem' class='yuimenuitemlabel' tag='A' /&gt;" FuzzySelectorArgument="&lt;webctrl src='../../AnalyticalReporting/jsp/Shared_History/history.faces?cafWe*' tag='IFRAME' /&gt;&lt;webctrl aaname='Run Now' aria-role='menuitem' class='yuimenuitemlabel' tag='A' type='' check:innerText='Run Now' /&gt;" Guid="db7aee35-37d6-4dfe-a246-0a759c1a6be4" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAJUAAAAeCAYAAAAl1VxUAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAEnQAABJ0Ad5mH3gAAAH+SURBVHhe7Zc5bsMwEEV1F/k8BHwjFb6JKsNVqiBuXKrzKVS6DYJUDMnhMqSl2EhGASP9AA+ORsPF4MuX0mjzM443AH7F6fTiuFwuGlIBESAVEAdSAXEgFRAHUgFxIBUQB1IBcSAVEKcuqYaDbptGNxl73U/1ShDXK9Zw9Z3uBlYDT1OlVKpPtV4tKBaTuO2uRR1S/ZTqpcprV921hQDjUatwP8jQJ1ma9qCH2FsQ+ru96WUS3UlFa8T0VMdv+8o/iny/6+efSBUO7hmpuEhT/Qw2t0vESVlo/jQHzUm9hUS9lZPN43uz77MBKpeKH2C6fphUMTlueuh282nF+2d+nxzv7tMjmSeR7W3VPt7jfXHsBqhSqviYyQSzLCiVuY5pxepZgkXsmqV0dm+2xtLJJtfc2ium4qTyKZUdyrJSxWv3Tkb1R1LRGJNG9tOv49Y0Y8JnPnb9VCyVhYRJB7OwVAYnkUmcUJ8c796dwmONBFPKjAn78oJ1Zq70XbZDJtX7x+dk059xJ1Wq8feWdMg+zQSlCuul/wZJ2iSyX5MlkBMx23fYVzH3RghSvb6dK5XK4MSwB+0OMolEhyabVBaShNd9YgaKRxrtL38hp8SbWXfl1CUVWAWQCogDqYA4kAqIA6mAOJAKiAOpgDiQCogDqYA4kAqIA6mAOEmqs/4CSbyamwC6AYUAAAAASUVORK5CYII=" InformativeScreenshot="047213808bcafc2e2c7eb64b03ab07be.png" ScopeSelectorArgument="&lt;html app='msedge.exe' title='BI launch pad' /&gt;" SearchSteps="Selector" Version="V1" Visibility="Interactive" />
-                                                              </uix:NClick.Target>
-                                                            </uix:NClick>
-                                                            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,57.333333333333336" sap2010:WorkflowViewState.IdRef="LogMessage_35" Level="Info" Message="[&quot;clicked run now&quot;]">
-                                                              <sap:WorkflowViewStateService.ViewState>
-                                                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                                                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
-                                                                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
-                                                                </scg:Dictionary>
-                                                              </sap:WorkflowViewStateService.ViewState>
-                                                            </ui:LogMessage>
-                                                            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'SPAN'" sap:VirtualizedContainerService.HintSize="416,57.333333333333336" sap2010:WorkflowViewState.IdRef="NClick_34" InteractionMode="DebuggerApi" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="92dc08df-82e7-4377-81b2-ac4b8c23171d" Version="V3">
-                                                              <uix:NClick.Target>
-                                                                <uix:TargetAnchorable BrowserURL="https://businessobject/BOE/portal/2005131823/InfoView/listing/main.do?service=%2Fcommon%2FappService.do&amp;appKind=InfoView" DesignTimeRectangle="1848, 264, 18, 15" DesignTimeScaleFactor="1.25" FullSelectorArgument="&lt;webctrl aria-role='button' class='container-close' tag='SPAN' /&gt;" FuzzySelectorArgument="&lt;webctrl aria-role='button' class='container-close' tag='SPAN' type='' aaname=' ' /&gt;" Guid="b5c71b56-de88-47bc-a107-fda78c67f5a9" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAABYAAAATCAYAAACUef2IAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAEnQAABJ0Ad5mH3gAAAKUSURBVDhPtZTpTxNRFMXfX2z8qtEPxgQXApGiEJaIFVm62dJCW7pOC1VqQWCwUFpbB6UsFm00Stnq8d03C9Nh1E++5JeZ3nPumcm9k7Lp2Dr+B8wVl/E3zGY7XUfVLz3Mk5BBuP+EZqSr1etJbhi/hYdqGsyblEEIk4b0tobyx4a493YgI5gtYme/iVi+Am/qHXwptcfsIRiJZii03viO1uk5irVDhBa2DC26VOYPPEK7/QvKXhPp5Rpeposd/TqMBDNSoYRP9QPoZ6VUx9xiCeHctniQfmrKLtL5EvxSZ78OC0ibEGRU7jqm8GhoGsfHLS0CWCvvG6Htdhs/fh7jVtcgHgz6MKP1CfQsDiNBkFVxx9fQM+LHne5hEUTn9OwCZ+cX4r7xpYlrN7rxeDyqzpyPSu81sjgsmN3iC+lkMlxA31gQXb1PcXB4JALpbFcU3OtzwvEsDE98FbMLJYT4mOwyGM3PjqAkY8oXxdfmNy0WYvauQAKz/O3IQ3MnrL0Ei2giQfdE8s17yJXLBVLg3kFD3J/wsRQ2dxHnn1v01TanjAi/6r16Hou+LsPM/FKlY/u0RFrmyHM/Wq0Trcq/lq06/5bJz6E+Sw6LccFMSflsLIoOLdHB590z7MOTUbdWVRdarB6KN7dmECzBBTNObxKhaFYsjZY3MD4Hf2IVvtgy+sdmRDi9+Qt3GBOBjBibNYNgJJhx+jNwjPrgnJ5DV/8UQmnZ0LzzBTwccGHCG0HvkAeTszmklqsd/TosVajCypgnjZv3R6/UiZC0geu3HXBF8pBWakhzKNzqYyQa8P8Jwb9qnAyvZVY/iKudhwmRk71C7Urt0qtqC2uKwM7DsiQIAxntUHUzVF9cV5AT7Nh4FPwGYl94s2MUnRwAAAAASUVORK5CYII=" InformativeScreenshot="da5c6f464c50dca687da2c2267e49aff.png" ScopeSelectorArgument="&lt;html app='msedge.exe' title='BI launch pad' /&gt;" SearchSteps="Selector, FuzzySelector" Version="V1" Visibility="Interactive" />
-                                                              </uix:NClick.Target>
-                                                              <sap:WorkflowViewStateService.ViewState>
-                                                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                                                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
-                                                                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
-                                                                </scg:Dictionary>
-                                                              </sap:WorkflowViewStateService.ViewState>
-                                                            </uix:NClick>
-                                                            <Assign sap:VirtualizedContainerService.HintSize="416,57.333333333333336" sap2010:WorkflowViewState.IdRef="Assign_24">
-                                                              <Assign.To>
-                                                                <OutArgument x:TypeArguments="x:String">[ReportStatus_Out]</OutArgument>
-                                                              </Assign.To>
-                                                              <Assign.Value>
-                                                                <InArgument x:TypeArguments="x:String">Failed Re-scheduled</InArgument>
-                                                              </Assign.Value>
-                                                              <sap:WorkflowViewStateService.ViewState>
-                                                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                                                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
-                                                                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
-                                                                </scg:Dictionary>
-                                                              </sap:WorkflowViewStateService.ViewState>
-                                                            </Assign>
-                                                            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,48" sap2010:WorkflowViewState.IdRef="LogMessage_33" Level="Info" Message="[Report_In+ &quot; S&quot;+ReportStatus_Out]">
-                                                              <sap:WorkflowViewStateService.ViewState>
-                                                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                                                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
-                                                                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
-                                                                </scg:Dictionary>
-                                                              </sap:WorkflowViewStateService.ViewState>
-                                                            </ui:LogMessage>
-                                                          </Sequence>
-                                                        </Sequence>
-                                                      </If.Then>
-                                                      <If.Else>
-                                                        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,90" sap2010:WorkflowViewState.IdRef="Sequence_58">
-                                                          <sap:WorkflowViewStateService.ViewState>
-                                                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                                            </scg:Dictionary>
-                                                          </sap:WorkflowViewStateService.ViewState>
-                                                        </Sequence>
-                                                      </If.Else>
-                                                    </If>
-                                                  </Sequence>
-                                                </Sequence>
-                                              </If.Else>
-                                            </If>
-                                            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="620,48" sap2010:WorkflowViewState.IdRef="LogMessage_36" Level="Warn" Message="[&quot;kda kda lw running assume same action as failed postpone.&quot;]">
-                                              <sap:WorkflowViewStateService.ViewState>
-                                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
-                                                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
-                                                </scg:Dictionary>
-                                              </sap:WorkflowViewStateService.ViewState>
-                                            </ui:LogMessage>
-                                          </Sequence>
-                                        </Sequence>
-                                      </If.Else>
-                                    </If>
                                   </Sequence>
-                                </Sequence>
-                              </TryCatch.Try>
-                              <TryCatch.Catches>
-                                <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="794.6666666666666,22.666666666666668" sap2010:WorkflowViewState.IdRef="Catch`1_3">
-                                  <sap:WorkflowViewStateService.ViewState>
-                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                      <x:Boolean x:Key="IsExpanded">False</x:Boolean>
-                                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
-                                    </scg:Dictionary>
-                                  </sap:WorkflowViewStateService.ViewState>
-                                  <ActivityAction x:TypeArguments="s:Exception">
-                                    <ActivityAction.Argument>
-                                      <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
-                                    </ActivityAction.Argument>
-                                    <Sequence sap:VirtualizedContainerService.HintSize="416,887.3333333333334" sap2010:WorkflowViewState.IdRef="Sequence_63">
-                                      <sap:WorkflowViewStateService.ViewState>
-                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                        </scg:Dictionary>
-                                      </sap:WorkflowViewStateService.ViewState>
-                                      <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click 'A  javascript:void(null...'" sap:VirtualizedContainerService.HintSize="382,139.33333333333334" sap2010:WorkflowViewState.IdRef="Click_2" KeyModifiers="None" MouseButton="BTN_LEFT">
-                                        <ui:Click.CursorPosition>
-                                          <ui:CursorPosition Position="Center">
-                                            <ui:CursorPosition.OffsetX>
-                                              <InArgument x:TypeArguments="x:Int32" />
-                                            </ui:CursorPosition.OffsetX>
-                                            <ui:CursorPosition.OffsetY>
-                                              <InArgument x:TypeArguments="x:Int32" />
-                                            </ui:CursorPosition.OffsetY>
-                                          </ui:CursorPosition>
-                                        </ui:Click.CursorPosition>
-                                        <ui:Click.Target>
-                                          <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="072a5c7d-9c6b-4af5-ad7b-b064d7fdf3d4" InformativeScreenshot="d2ac3ebaabb9cbdb3520a86cab93a8cd" Selector="&lt;webctrl aaname='Documents' aria-role='tab' tag='A' /&gt;">
-                                            <ui:Target.TimeoutMS>
-                                              <InArgument x:TypeArguments="x:Int32" />
-                                            </ui:Target.TimeoutMS>
-                                            <ui:Target.WaitForReady>
-                                              <InArgument x:TypeArguments="ui:WaitForReady" />
-                                            </ui:Target.WaitForReady>
-                                          </ui:Target>
-                                        </ui:Click.Target>
-                                      </ui:Click>
-                                      <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="382,178" sap2010:WorkflowViewState.IdRef="LogMessage_42" Level="Info" Message="[&quot;clicked documents&quot;]" />
-                                      <uix:NTakeScreenshot DisplayName="Take Screenshot" FileName="[System.IO.Path.Combine(ExcepDir_In,&quot;Error &quot;+Report_In+&quot;HistoryExtraction.png&quot;)]" FileNameMode="DateTime" sap:VirtualizedContainerService.HintSize="382,276.6666666666667" sap2010:WorkflowViewState.IdRef="NTakeScreenshot_3" Version="V3">
-                                        <sap:WorkflowViewStateService.ViewState>
-                                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
-                                          </scg:Dictionary>
-                                        </sap:WorkflowViewStateService.ViewState>
-                                      </uix:NTakeScreenshot>
-                                      <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="382,178" sap2010:WorkflowViewState.IdRef="LogMessage_41" Level="Warn" Message="[exception.Source+&quot; : &quot;+exception.Message]" />
-                                      <Rethrow sap:VirtualizedContainerService.HintSize="382,48" sap2010:WorkflowViewState.IdRef="Rethrow_3" />
-                                    </Sequence>
-                                  </ActivityAction>
-                                </Catch>
-                              </TryCatch.Catches>
-                            </TryCatch>
-                          </ActivityAction>
-                        </ui:RetryScope.ActivityBody>
-                        <ui:RetryScope.Condition>
-                          <ActivityFunc x:TypeArguments="x:Boolean" />
-                        </ui:RetryScope.Condition>
-                        <sap:WorkflowViewStateService.ViewState>
-                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
-                          </scg:Dictionary>
-                        </sap:WorkflowViewStateService.ViewState>
-                      </ui:RetryScope>
+                                </If.Then>
+                                <If.Else>
+                                  <If Condition="[{&quot;failed&quot;, &quot;expired&quot;}.Contains(LatestStatus_Out.ToLower)]" DisplayName="If Failed or Expired">
+                                    <If.Then>
+                                      <Assign DisplayName="Assign ReportStatus_Out = Failed">
+                                        <Assign.To>
+                                          <OutArgument x:TypeArguments="x:String">[ReportStatus_Out]</OutArgument>
+                                        </Assign.To>
+                                        <Assign.Value>
+                                          <InArgument x:TypeArguments="x:String">Failed</InArgument>
+                                        </Assign.Value>
+                                      </Assign>
+                                    </If.Then>
+                                  </If>
+                                </If.Else>
+                              </If>
+                            </Sequence>
+                          </If.Then>
+                        </If>
+                        <ui:LogMessage DisplayName="Log History result" Level="Info" Message="[&quot;History of &quot; + Report_In + &quot;: result &quot; + ReportStatus_Out + &quot;, latest status &quot; + LatestStatus_Out + &quot;, failed/expired runs counted &quot; + FailedCount_Out.ToString + &quot;.&quot;]" />
+                      </Sequence>
                       <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'SPAN'" sap:VirtualizedContainerService.HintSize="870.6666666666666,221.33333333333334" sap2010:WorkflowViewState.IdRef="NClick_25" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="92dc08df-82e7-4377-81b2-ac4b8c23171d" Version="V3">
                         <uix:NClick.Target>
                           <uix:TargetAnchorable BrowserURL="https://businessobject/BOE/portal/2005131823/InfoView/listing/main.do?service=%2Fcommon%2FappService.do&amp;appKind=InfoView" DesignTimeRectangle="1848, 208, 17, 15" DesignTimeScaleFactor="1.25" FullSelectorArgument="&lt;webctrl aria-role='button' class='container-close' tag='SPAN' /&gt;" FuzzySelectorArgument="&lt;webctrl aria-role='button' class='container-close' tag='SPAN' type='' aaname=' ' /&gt;" Guid="965fcfe4-9aef-41a4-9681-7af79d3f777b" InformativeScreenshot="52d81632701be5ac9bdcc10686513a11.png" ScopeSelectorArgument="&lt;html app='msedge.exe' title='BI launch pad' /&gt;" SearchSteps="Selector, FuzzySelector" Version="V4" Visibility="Interactive" />
@@ -1636,4 +1257,4 @@
       </uix:NApplicationCard.TargetApp>
     </uix:NApplicationCard>
   </Sequence>
-</Activity>
+</Activity>

@@ -164,7 +164,7 @@
                             <InArgument x:TypeArguments="x:Object">[Row(1).ToString]</InArgument>
                           </Assign.Value>
                         </Assign>
-                        <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="434,167.33333333333334" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[Row(0).ToString+&quot; : &quot;+Row(1).ToString]" />
+                        <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="434,167.33333333333334" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Config key loaded: &quot;+Row(0).ToString]" />
                       </Sequence>
                     </If.Then>
                     <If.Else>
